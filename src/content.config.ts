@@ -40,4 +40,14 @@ const courses = defineCollection({
   }),
 });
 
-export const collections = { courses };
+// 系ごとの案内文（「◯◯を専攻しようとする諸君へ」の見開き）
+const guides = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './guides' }),
+  schema: z.object({
+    title: z.string(),
+    kei: z.string(),
+    pages: z.tuple([z.number(), z.number()]),
+  }),
+});
+
+export const collections = { courses, guides };
