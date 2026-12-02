@@ -1,5 +1,5 @@
 // リポジトリを作ったらここを書き換える
-export const REPO = 'OWNER/love-course-tree';
+export const REPO = 'renai-cursetree/love-course-tree';
 export const BRANCH = 'main';
 
 export const DISCLAIMER =
