@@ -24,7 +24,7 @@ target: "理系向"
 slot: "月4"
 main_faculty: "理学部"
 tree:                              # ツリー上の置き場所（複数可）
-  - { kei: "恋愛科学系", col: 1, row: 1 }
+  - { kei: "恋愛系", col: 1, row: 1 }
 ---
 
 ## 授業の概要・目的

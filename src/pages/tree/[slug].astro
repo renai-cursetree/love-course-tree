@@ -10,7 +10,27 @@ export function getStaticPaths() {
 }
 const { tree } = Astro.props;
 const courses = await getCollection('courses');
-const guide = (await getCollection('guides')).find((g) => g.data.kei === tree.kei);
+const guides = await getCollection('guides');
+
+// 系の名前（kei）の書き間違いで、ガイドや科目が黙って消えないようにビルドを止める
+const keis = trees.map((t) => t.kei);
+const problems = [
+  ...guides
+    .filter((g) => !keis.includes(g.data.kei))
+    .map((g) => `guides/${g.id}.md の kei "${g.data.kei}"`),
+  ...courses.flatMap((c) =>
+    c.data.tree
+      .filter((p) => !keis.includes(p.kei))
+      .map((p) => `courses/${c.id}.md の kei "${p.kei}"`),
+  ),
+];
+if (problems.length) {
+  throw new Error(
+    `どのツリー定義（trees/*.yaml）の kei とも一致しません：\n  ${problems.join('\n  ')}\n` +
+      `使える kei：${keis.join('、')}`,
+  );
+}
+const guide = guides.find((g) => g.data.kei === tree.kei);
 ---
 <Base title={tree.kei} wide>
   <p class="hint no-print">科目名をクリックするとシラバスが開きます。印刷すると見開きごとに A4 横1枚になります。</p>
