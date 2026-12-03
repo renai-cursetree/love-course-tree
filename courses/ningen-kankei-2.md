@@ -1,5 +1,5 @@
 ---
-title: "恋愛情報処理論2"
+title: "人間関係処理論2"
 title_en: "Love Information Processing 2"
 tree:
   - { kei: "恋愛系", col: 5, row: 11, order: 2 }
