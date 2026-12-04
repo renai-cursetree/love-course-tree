@@ -34,7 +34,7 @@ const guide = guides.find((g) => g.data.kei === tree.kei);
 ---
 <Base title={tree.kei} wide>
   <p class="hint no-print">科目名をクリックするとシラバスが開きます。印刷すると見開きごとに A4 横1枚になります。</p>
-  {guide && <div class="sheet"><GuideSpread guide={guide} /></div>}
+  {guide && <div class="sheet"><GuideSpread guide={guide} theme={tree.theme} /></div>}
   <div class="sheet"><CourseTree tree={tree} courses={courses} /></div>
 </Base>
 

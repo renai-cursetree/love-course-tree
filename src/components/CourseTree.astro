@@ -87,6 +87,7 @@ const barX = keiX + textWidth(tree.kei, keiSize) + 12; // 原本は系名と帯�
 ---
 <svg
   class="tree"
+  style={`--hover: ${T.hover ?? T.bar}`}
   viewBox="0 0 839 595"
   xmlns="http://www.w3.org/2000/svg"
   role="img"
@@ -117,12 +118,12 @@ const barX = keiX + textWidth(tree.kei, keiSize) + 12; // 原本は系名と帯�
     <g>
       {f.kind === 'boxed-label' ? (
         <>
-          <rect x={f.x} y={f.y} width={f.w} height={f.h} fill="#fff" stroke={f.stroke} stroke-width={f.sw} />
+          <rect x={f.x} y={f.y} width={f.w} height={f.h} fill="#fff" stroke={T[f.stroke] ?? f.stroke} stroke-width={f.sw} />
           <text x={f.tx} y={f.y + f.h / 2 + f.size * BASE} font-size={f.size}>{f.text}</text>
         </>
       ) : (
         <>
-          <rect x={f.x} y={f.y} width={f.w} height={f.h} fill="none" stroke={f.stroke} stroke-width={f.sw} />
+          <rect x={f.x} y={f.y} width={f.w} height={f.h} fill="none" stroke={T[f.stroke] ?? f.stroke} stroke-width={f.sw} />
           {f.label && (
             <>
               <rect x={f.label.x - 5} y={f.y - 3} width={textWidth(f.label.text, f.label.size) * 0.97 + 10} height="6" fill="#fff" />
@@ -203,6 +204,6 @@ const barX = keiX + textWidth(tree.kei, keiSize) + 12; // 原本は系名と帯�
   .tree :global(.b) { font-weight: 700; }
   .tree :global(.folio) { font-family: 'Courier New', monospace; font-style: italic; font-weight: 700; }
   .tree :global(a) { cursor: pointer; }
-  .tree :global(a:hover text) { fill: #00a0e8; }
+  .tree :global(a:hover text) { fill: var(--hover); }
   .tree :global(a.link:hover .cell) { filter: brightness(0.95); }
 </style>
