@@ -87,6 +87,7 @@ const barX = keiX + textWidth(tree.kei, keiSize) + 12; // 原本は系名と帯�
 ---
 <svg
   class="tree"
+  style={`--hover: ${T.hover ?? T.bar}`}
   viewBox="0 0 839 595"
   xmlns="http://www.w3.org/2000/svg"
   role="img"
@@ -203,6 +204,6 @@ const barX = keiX + textWidth(tree.kei, keiSize) + 12; // 原本は系名と帯�
   .tree :global(.b) { font-weight: 700; }
   .tree :global(.folio) { font-family: 'Courier New', monospace; font-style: italic; font-weight: 700; }
   .tree :global(a) { cursor: pointer; }
-  .tree :global(a:hover text) { fill: #00a0e8; }
+  .tree :global(a:hover text) { fill: var(--hover); }
   .tree :global(a.link:hover .cell) { filter: brightness(0.95); }
 </style>
