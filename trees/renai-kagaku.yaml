@@ -8,13 +8,14 @@ university: 京都大学理学部理学科
 pages: [21, 22]
 
 theme:
-  band: '#bae2f8'
-  bar: '#00a0e8'
-  years: ['#e6f1f8', '#c9e3f0', '#acd4e8', '#89c5e0']
-  cell: ['#e6f1f8', '#e6f1f8', '#c9e3f0', '#c9e3f0', '#acd4e8', '#acd4e8']  # 列1〜6の塗り
-  outline: '#61b6d8'   # 4回生の白抜きボックス
-  core: '#172987'      # 基幹的科目の枠
-  purple: '#615ca3'    # 専門的科目・遠恋の枠
+  band: '#f9d3e0'
+  bar: '#e8548a'
+  years: ['#fceef3', '#f8dbe6', '#f3c3d5', '#eda7c1']
+  cell: ['#fceef3', '#fceef3', '#f8dbe6', '#f8dbe6', '#f3c3d5', '#f3c3d5']  # 列1〜6の塗り
+  outline: '#e383a8'   # 4回生の白抜きボックス
+  core: '#8a1f4f'      # 基幹的科目の枠
+  purple: '#7d4e9c'    # 専門的科目・遠恋の枠
+  heading: '#e0457e'   # ガイドの【◯回生段階】の文字色
 
 years:
   - { label: '１回生（出会い）', x: 30.7, w: 195.1 }
@@ -52,9 +53,9 @@ frames:
   - { kind: boxed-label, x: 30.7, y: 102.9, w: 378, h: 19.8, stroke: '#000', sw: 2.121, text: '一般教養科目，外国語科目', tx: 134.9, size: 14.1 }
   - { kind: frame, x: 30.7, y: 141.3, w: 777.6, h: 420.9, stroke: '#000', sw: 2.121 }
   - { kind: boxed-label, x: 324.7, y: 131.4, w: 203.2, h: 19.8, stroke: '#000', sw: 1.414, text: '専門基礎科目　および専門科目', tx: 330.8, size: 14.1 }
-  - { kind: frame, x: 37.7, y: 166.0, w: 576.2, h: 198.7, stroke: '#172987', sw: 0.99,
+  - { kind: frame, x: 37.7, y: 166.0, w: 576.2, h: 198.7, stroke: core, sw: 0.99,
       label: { text: '基幹的科目', x: 189.1, size: 14.1 } }
-  - { kind: frame, x: 621.4, y: 368.5, w: 180, h: 186, stroke: '#615ca3', sw: 1.697,
+  - { kind: frame, x: 621.4, y: 368.5, w: 180, h: 186, stroke: purple, sw: 1.697,
       label: { text: '専門的科目', x: 636, size: 11.3 } }
-  - { kind: frame, x: 225.9, y: 490.8, w: 562.8, h: 57.4, stroke: '#615ca3', sw: 1.697,
+  - { kind: frame, x: 225.9, y: 490.8, w: 562.8, h: 57.4, stroke: purple, sw: 1.697,
       label: { text: '遠距離恋愛学（遠恋）', x: 267, size: 11.3 } }

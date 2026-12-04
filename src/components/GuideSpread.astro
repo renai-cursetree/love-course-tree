@@ -4,11 +4,11 @@
 // 「### 【◯回生段階】」の下の引用（> …）が、青い縦線付きのブロックになる。
 import { render, type CollectionEntry } from 'astro:content';
 
-interface Props { guide: CollectionEntry<'guides'> }
-const { guide } = Astro.props;
+interface Props { guide: CollectionEntry<'guides'>; theme: any }
+const { guide, theme } = Astro.props;
 const { Content } = await render(guide);
 ---
-<div class="wrap">
+<div class="wrap" style={`--band: ${theme.band}; --bar: ${theme.bar}; --heading: ${theme.heading ?? theme.bar}`}>
   <div class="spread">
     <div class="band l"><span class="ttl">{guide.data.title}</span><span class="bar"></span></div>
     <div class="band r"><span class="bar"></span></div>
@@ -34,13 +34,13 @@ const { Content } = await render(guide);
   /* 見出し帯 */
   .band {
     position: absolute; top: calc(var(--pt) * 34.6); height: calc(var(--pt) * 24.3);
-    width: calc(var(--pt) * 357.2); background: #bae2f8;
+    width: calc(var(--pt) * 357.2); background: var(--band);
     display: flex; align-items: center;
   }
   .band.l { left: calc(var(--pt) * 31.2); padding-left: calc(var(--pt) * 8.5); }
   .band.r { left: calc(var(--pt) * 450.7); }
   .ttl { font-size: calc(var(--pt) * 13); font-weight: 500; white-space: nowrap; letter-spacing: 0.02em; }
-  .bar { flex: 1; height: calc(var(--pt) * 7.1); background: #00a0e8; margin-left: calc(var(--pt) * 3); }
+  .bar { flex: 1; height: calc(var(--pt) * 7.1); background: var(--bar); margin-left: calc(var(--pt) * 3); }
   .band.r .bar { margin-left: 0; }
 
   /* 本文：左右ページの2段組み。1段 351pt・段間 68.5pt・1ページ 29 行 */
@@ -57,14 +57,14 @@ const { Content } = await render(guide);
 
   /* 【◯回生段階】と青い縦線のブロック */
   .flow :global(h3) {
-    margin: calc(var(--pt) * 17.1) 0 0; font-size: 1em; line-height: inherit; font-weight: 500; color: #00a0e9;
+    margin: calc(var(--pt) * 17.1) 0 0; font-size: 1em; line-height: inherit; font-weight: 500; color: var(--heading);
     break-after: avoid;
   }
   .flow :global(blockquote) {
     margin: 0;
     margin-left: calc(var(--pt) * 13);
     padding-left: calc(var(--pt) * 9.5);
-    background: linear-gradient(#00a0e8, #00a0e8) no-repeat 0 calc(var(--pt) * 7) /
+    background: linear-gradient(var(--bar), var(--bar)) no-repeat 0 calc(var(--pt) * 7) /
       calc(var(--pt) * 3.3) calc(100% - var(--pt) * 12);
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
