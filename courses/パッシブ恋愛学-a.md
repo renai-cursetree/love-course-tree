@@ -1,5 +1,5 @@
 ---
-title: "統計恋学Ａ"
+title: "パッシブ恋愛学A"
 title_en: "Statistical Romance A"
 tree:
   - { kei: "恋愛系", col: 4, row: 4 }

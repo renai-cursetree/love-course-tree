@@ -1,5 +1,5 @@
 ---
-title: "片想い力学続論"
+title: "執着続論"
 title_en: "Unrequited Mechanics (Continued)"
 tree:
   - { kei: "恋愛系", col: 2, row: 1 }

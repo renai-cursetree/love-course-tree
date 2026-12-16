@@ -1,5 +1,5 @@
 ---
-title: "既読学Ｂ"
+title: "執着B"
 title_en: "Theory of Read Receipts B"
 tree:
   - { kei: "恋愛系", col: 5, row: 2 }

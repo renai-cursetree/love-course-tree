@@ -1,5 +1,5 @@
 ---
-title: "両想い力学Ａ"
+title: "良識理学Ａ"
 title_en: "Mutual Mechanics A"
 tree:
   - { kei: "恋愛系", col: 4, row: 3 }

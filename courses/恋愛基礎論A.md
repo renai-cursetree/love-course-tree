@@ -1,5 +1,5 @@
 ---
-title: "恋愛学基礎論Ａ"
+title: "恋愛基礎論Ａ"
 title_en: "Fundamental Love Science A"
 numbering: "U-LOV12 10001 LJ57"
 classes: "1S1, 1S2, 1S3"
